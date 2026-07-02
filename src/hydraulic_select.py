@@ -10,11 +10,12 @@
 """
 import math
 import re
+import os
 import sqlite3
 import sys
 from pathlib import Path
 
-DB = Path("/opt/nemoclaw/knowledge/spec_hydraulic.db")
+DB = Path(os.environ.get("HYDSPEC_DB", "spec_hydraulic.db"))
 
 NUM_COLS = {"disp": "displacement_cc", "press_cont": "pressure_cont_bar",
             "press_peak": "pressure_peak_bar", "speed_max": "speed_max_cont_rpm",
@@ -149,7 +150,7 @@ def cmd_size(t_nm, n_rpm, p_bar):
 
 def main():
     argv = sys.argv[1:]
-    # 단일 문자열로 들어온 경우 (텔레그램 라우트) shlex 분해
+    # 단일 문자열 인자도 지원 (봇/래퍼 연동용) — shlex 분해
     if len(argv) == 1 and " " in argv[0]:
         import shlex
         argv = shlex.split(argv[0])

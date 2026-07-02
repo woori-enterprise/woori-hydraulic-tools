@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""유압 제품 모델급 spec DB 빌더 — 카탈로그 추출 JSON → spec_hydraulic.db (멱등)
+"""유압 제품 모델급 spec DB 빌더 — 카탈로그 추출 JSON → SQLite (멱등)
 
-입력: ~/.nemoclaw/hydspec/*.json (카탈로그 추출본, 스키마는 README 참조)
-출력: /opt/nemoclaw/knowledge/spec_hydraulic.db  (table: hydraulic_product)
-근거: AI 기업 전환 구상 3층 A안 2단계 (lead 승인 2026-07-02) — 컨트롤러 spec.db 패턴 재적용
+입력: HYDSPEC_SRC 디렉토리의 *.json (기본 ./hydspec/) — 스키마는 README 참조
+출력: HYDSPEC_DB (기본 ./spec_hydraulic.db), table: hydraulic_product
 """
 import json
+import os
 import re
 import sqlite3
 import sys
 from pathlib import Path
 
-SRC_DIR = Path.home() / ".nemoclaw/hydspec"
-DB = Path("/opt/nemoclaw/knowledge/spec_hydraulic.db")
+SRC_DIR = Path(os.environ.get("HYDSPEC_SRC", "hydspec"))
+DB = Path(os.environ.get("HYDSPEC_DB", "spec_hydraulic.db"))
 
 SCHEMA = """
 DROP TABLE IF EXISTS hydraulic_product;
